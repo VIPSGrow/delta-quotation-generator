@@ -1,10 +1,10 @@
-// This is your Prisma schema file for SQLite
+// This is your Prisma schema file for MySQL
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 

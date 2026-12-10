@@ -124,11 +124,13 @@ export default function ItemsPage() {
             setForm(emptyForm);
             setImagePreview("");
             setEditingId(null);
+            setToggleFormVisibility(false);
             await fetchItems(currentPage);
         } catch (err: any) {
             setError(err.message || "Network error.");
         } finally {
             setSubmitting(false);
+            
         }
     }
 
