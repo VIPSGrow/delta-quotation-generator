@@ -32,14 +32,15 @@ function formatDate(iso: Date) {
 export default async function QuotationDetailPage({
     params,
 }: {
-    params: { id: string };
+    params: Promise<{ id: string }>;
 }) {
     const session = await getSession();
     if (!session) {
         redirect("/login");
     }
 
-    const id = Number(params.id);
+    const { id: idParam } = await params;
+    const id = Number(idParam);
     if (!id) return notFound();
 
     const quotation = await prisma.quotation.findUnique({

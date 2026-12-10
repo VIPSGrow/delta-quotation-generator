@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { verifyApiSession } from "@/lib/api-auth";
 import { saveImage, deleteImage } from "@/lib/image";
 
-type Params = { params: { id: string } };
+type Params = { params: Promise<{ id: string }> };
 
 // GET /api/items/:id — get a single item
 export async function GET(_request: NextRequest, { params }: Params) {
@@ -12,7 +12,8 @@ export async function GET(_request: NextRequest, { params }: Params) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const id = Number(params.id);
+  const { id: idParam } = await params;
+  const id = Number(idParam);
   if (!id) {
     return NextResponse.json({ error: "Invalid item id." }, { status: 400 });
   }
@@ -39,7 +40,8 @@ export async function PUT(request: NextRequest, { params }: Params) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const id = Number(params.id);
+  const { id: idParam } = await params;
+  const id = Number(idParam);
   if (!id) {
     return NextResponse.json({ error: "Invalid item id." }, { status: 400 });
   }
@@ -130,7 +132,8 @@ export async function DELETE(_request: NextRequest, { params }: Params) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const id = Number(params.id);
+  const { id: idParam } = await params;
+  const id = Number(idParam);
   if (!id) {
     return NextResponse.json({ error: "Invalid item id." }, { status: 400 });
   }

@@ -4,9 +4,9 @@ import path from "path";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { filename: string } },
+  { params }: { params: Promise<{ filename: string }> },
 ) {
-  const { filename } = params;
+  const { filename } = await params;
   const filePath = path.join(process.cwd(), "public", "uploads", filename);
 
   if (!fs.existsSync(filePath)) {
